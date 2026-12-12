@@ -97,7 +97,18 @@ export function MarketsPage() {
     try {
       const { name, mode, symbol, ai_filter, ...rest } = toBody(v);
       const symbols = String(v.symbols || "").split(/[\s,]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
-      const r = await api("/scan", { method: "POST", body: { ...rest, symbols } });
+      // The cloud server checks a few markets per request (free-plan limits), so send them in small groups.
+      const list = symbols.length ? symbols : defaults;
+      const size = meta.host === "cloudflare" ? (v.timeframe === "1h" ? 1 : 2) : list.length || 1;
+      let r = null;
+      for (let i = 0; i < Math.max(1, list.length); i += size) {
+        const part = await api("/scan", { method: "POST", body: { ...rest, symbols: list.slice(i, i + size) } });
+        r = r ? { ...part, rows: [...r.rows, ...part.rows] } : part;
+        const partial = { ...r, rows: [...r.rows].sort((a, b) => (a.ok === b.ok ? (b.score || 0) - (a.score || 0) : a.ok ? -1 : 1)) };
+        setResult(partial);
+        r = partial;
+      }
+      r = { ...r, request: { ...r.request, symbols: list } };
       memory.result = r;
       setResult(r);
     } catch (err) {

@@ -157,6 +157,17 @@ function TimerCard() {
   const copy = async () => {
     try { await navigator.clipboard.writeText(info.url); toast("Link copied."); } catch { toast("Select the link and copy it.", true); }
   };
+  if (info?.builtin) return (
+    <div className="card" id="timer-card">
+      <div className="card-head"><h2>Bot timer</h2>
+        {healthy ? <span className="badge" style={{ background: "var(--pos)", color: "#fff" }}>running</span>
+          : <span className="badge live">{info ? "waiting" : "…"}</span>}</div>
+      {error && <div className="alert error" style={{ margin: 0 }}>{error}</div>}
+      <p className="small" style={{ margin: 0 }}>Built in: this website checks every running bot <b>once a minute</b> by itself, even when your
+        phone and computer are off. Nothing to set up.{" "}
+        {lastMs ? <>Last check: <b>{ago(info.last_run)}</b>.</> : "The first check happens within a minute."}</p>
+    </div>
+  );
   return (
     <div className="card" id="timer-card">
       <div className="card-head"><h2>Bot timer</h2>
@@ -198,8 +209,8 @@ export function SetupPage() {
         <h2>Your exchange accounts</h2>
         {meta.backtest_only && <div className="alert warn">Account linking switches on once the website's free database is connected. See <b>Finish setting up the website</b> above.</div>}
         <>
-          <p className="muted small">Paper trading on Binance or Bybit needs no account at all. Connect an account to trade on the exchange's practice site
-            (testnet) or with real money. Stocks need a free Alpaca paper account even for paper trading, because prices come from Alpaca.</p>
+          <p className="muted small">Paper trading needs no account at all. Connect an account to trade on the exchange's practice site
+            (testnet) or with real money.{meta.host === "cloudflare" && " This website trades on Bybit (other exchanges block its servers)."}</p>
           <div className="acct-grid">
             {Object.entries(meta.exchanges).map(([ex, e]) => (
               <div className="acct-card" key={ex}><h3>{e.label}</h3><AccountRow ex={ex} mode="testnet" /><AccountRow ex={ex} mode="live" /></div>
@@ -219,7 +230,7 @@ export function SetupPage() {
           <li><b>Optional: testnet.</b> Connect a testnet account above and switch the bot to Testnet to check that real orders work.</li>
           <li><b>Live, small.</b> Only if you're comfortable: connect your real account and switch the bot to Live (you'll type LIVE to confirm). Keep the trade size small - the default is 20 USDT per trade with a 10 USDT daily loss cap.</li>
         </ol>
-        <div className="alert warn"><b>Key safety:</b> TrendBot refuses Binance and Bybit keys that allow withdrawals. A trading-only key can't move money out of
+        <div className="alert warn"><b>Key safety:</b> TrendBot refuses exchange keys that allow withdrawals. A trading-only key can't move money out of
           your account. You can delete it on the exchange at any time to cut TrendBot off instantly.</div>
         <p className="muted small">Advanced: keys can also go in the <code>.env</code> file (see <code>.env.example</code>). Those take priority over connected accounts.</p>
       </div>

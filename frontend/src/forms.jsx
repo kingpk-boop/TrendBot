@@ -246,7 +246,7 @@ const KEY_GUIDES = {
     live: { url: "https://www.bybit.com/app/user/api-management", steps: [
       "On Bybit go to Account → API → Create New Key → System-generated.",
       "Choose “Read-Write”, tick Spot → Trade. Do NOT tick Withdraw or any Wallet transfer permissions.",
-      "Optional but safer: only allow your home IP.",
+      "Leave “IP restriction” off: this website runs on Cloudflare servers whose address changes.",
       "Copy the API Key and Secret."] },
   },
   alpaca: {
@@ -290,7 +290,7 @@ export function ConnectDialog({ ex, mode, close }) {
         <div className="dlg-head"><h2>Connect {accountName(meta, ex, mode)}</h2></div>
         <div className="dlg-body">
           {mode === "live" && <div className="alert error"><b>Real money.</b> Bots on this account trade with your real balance. Try testnet or paper first.</div>}
-          <p className="small">Binance, Bybit and Alpaca don't let personal apps log in with your password. You create a{" "}
+          <p className="small">Exchanges don't let personal apps log in with your password. You create a{" "}
             <b>trading key</b> for TrendBot instead: it can place trades but can't withdraw your money, and you can delete it any time.</p>
           <ol className="small" style={{ paddingLeft: 18 }}>{g.steps.map(t => <li key={t}>{t}</li>)}</ol>
           <p className="small"><a href={g.url} target="_blank" rel="noopener">Open {name} ↗</a></p>

@@ -122,7 +122,7 @@ function FirstSetup({ onDone }) {
     <div className="card login" style={{ maxWidth: 440 }}>
       <h2>Welcome to TrendBot</h2>
       <p className="muted small">Create the password that protects your bots and exchange accounts on this website. You'll need the
-        one-time <b>setup code</b> Claude gave you (it's also in your Vercel project settings as <code>TRENDBOT_SETUP_CODE</code>).</p>
+        one-time <b>setup code</b> Claude gave you (it's also saved as the <code>TRENDBOT_SETUP_CODE</code> secret on your Cloudflare worker).</p>
       <form id="setup-form" onSubmit={submit} noValidate>
         {meta.email_login && <label className="field" style={{ marginBottom: 10 }}>Your email
           <input type="email" name="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" required /></label>}
