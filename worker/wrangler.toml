@@ -1,0 +1,23 @@
+name = "trendbot"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+account_id = "248f0c5eed1e09404882553dcb9fbd66"
+workers_dev = true
+preview_urls = false
+
+# Run close to Bybit's allowed regions (Bybit refuses some US locations).
+placement = { mode = "targeted", region = "aws:eu-central-1" }
+
+[[durable_objects.bindings]]
+name = "TRENDBOT"
+class_name = "TrendBotDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TrendBotDO"]
+
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true

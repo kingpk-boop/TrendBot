@@ -6,3 +6,9 @@ data/
 .venv/
 __pycache__/
 *.pyc
+
+# Cloudflare Worker local files
+worker/.dev.vars
+worker/.wrangler/
+node_modules/
+worker/src/static.gen.js
